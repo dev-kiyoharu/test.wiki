@@ -1,2 +1,2 @@
-*[[google]]
-  *[[yahoo]]
+*[[home]]
+  *[[setting]]
