@@ -12,16 +12,17 @@
 
 # 3. Ubuntu 18.04 LTS の起動
 * スタートメニューから「Ubuntu 18.04 LTS」を選択
-* 初めての起動時にUNIXユーザ名とパスワード聞いてくるので、任意のユーザ名とパスワードを設定する
-`Installing, this may take a few minutes...
-Please create a default UNIX user account. The username does not need to match your Windows username.
-For more information visit: https://aka.ms/wslusers
-Enter new UNIX username: ooshima
-Enter new UNIX password:
-Retype new UNIX password:
-passwd: password updated successfully
-Installation successful!
-To run a command as administrator (user "root"), use "sudo <command>".
-See "man sudo_root" for details.
-
-ooshima@DESKTOP-52LCT5G:~$`
+* 初めての起動時に以下のようにUNIXユーザ名とパスワード聞いてくるので、任意のユーザ名とパスワードを設定するとbashが使えるようになる
+```
+Installing, this may take a few minutes...  
+Please create a default UNIX user account. The username does not need to match your Windows username.  
+For more information visit: https://aka.ms/wslusers  
+Enter new UNIX username: ooshima  
+Enter new UNIX password:  
+Retype new UNIX password:  
+passwd: password updated successfully  
+Installation successful!  
+To run a command as administrator (user "root"), use "sudo <command>".  
+See "man sudo_root" for details.  
+  
+ooshima@DESKTOP-52LCT5G:~$  
