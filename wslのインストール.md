@@ -1,14 +1,27 @@
 
-コントロール パネル\プログラム\プログラムと機能
- 「Windowsの機能の有効化または無効化」を選択
-Windowsの機能画面で、
-　「Windows Subsystem for Linux」をチェック
-　「OK」ボタンをクリック
-　次の画面で「今すぐ再起動」を選択して再起動
+# 1. WSLの機能の有効化
+* コントロール パネル\プログラム\プログラム を開く
+* 「Windowsの機能の有効化または無効化」を選択
+* Windowsの機能画面で「Windows Subsystem for Linux」をチェックして「OK」ボタンをクリック
+* 次の画面で「今すぐ再起動」を選択して再起動
 
+# 2. Microsoft Store で Ubuntu 18.04 LST をインストール
+* Microsoft Store を開く
+* WSL で検索
+* 検索結果から「Ubuntu 18.04 LTS」を選択してインストール
 
-Microsoft Store で
- WSL で検索
+# 3. Ubuntu 18.04 LTS の起動
+* スタートメニューから「Ubuntu 18.04 LTS」を選択
+* 初めての起動時にUNIXユーザ名とパスワード聞いてくるので、任意のユーザ名とパスワードを設定する
+`Installing, this may take a few minutes...
+Please create a default UNIX user account. The username does not need to match your Windows username.
+For more information visit: https://aka.ms/wslusers
+Enter new UNIX username: ooshima
+Enter new UNIX password:
+Retype new UNIX password:
+passwd: password updated successfully
+Installation successful!
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
 
-検索結果から
-Ubuntu 18.04 LTS を選択してインストール
+ooshima@DESKTOP-52LCT5G:~$`
