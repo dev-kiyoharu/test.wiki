@@ -36,3 +36,6 @@ sudo apt upgrade
 
 # 5. ubuntu環境を日本語化する
 https://www.atmarkit.co.jp/ait/articles/1806/28/news043.html
+
+# 6. 【Remote - WSL】VScodeの新機能でWSL上にローカル開発環境を構築する
+https://qiita.com/_masa_u/items/d3c1fa7898b0783bc3ed
