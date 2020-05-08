@@ -27,3 +27,6 @@ See "man sudo_root" for details.
   
 ooshima@DESKTOP-52LCT5G:~$  
 ```
+
+# 4. ubuntu環境を日本語化する
+https://www.atmarkit.co.jp/ait/articles/1806/28/news043.html
