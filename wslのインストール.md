@@ -34,5 +34,5 @@ sudo apt update
 sudo apt upgrade
 ```
 
-# 4. ubuntu環境を日本語化する
+# 5. ubuntu環境を日本語化する
 https://www.atmarkit.co.jp/ait/articles/1806/28/news043.html
