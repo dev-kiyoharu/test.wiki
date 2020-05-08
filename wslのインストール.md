@@ -39,3 +39,6 @@ https://www.atmarkit.co.jp/ait/articles/1806/28/news043.html
 
 # 6. 【Remote - WSL】VScodeの新機能でWSL上にローカル開発環境を構築する
 https://qiita.com/_masa_u/items/d3c1fa7898b0783bc3ed
+
+# 7. WSL と VSCode を使って Vue の開発環境を整えてみる
+https://www.seeds-std.co.jp/blog/creators/2019-11-21-160000/
