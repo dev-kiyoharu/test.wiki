@@ -42,3 +42,6 @@ https://qiita.com/_masa_u/items/d3c1fa7898b0783bc3ed
 
 # 7. WSL と VSCode を使って Vue の開発環境を整えてみる
 https://www.seeds-std.co.jp/blog/creators/2019-11-21-160000/
+
+# 8. Windows10&WSL(Ubuntu)で快適な開発環境を作る
+https://xn--fhqq99a3lb.jp/607
