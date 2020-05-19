@@ -48,3 +48,20 @@ https://xn--fhqq99a3lb.jp/607
 
 # 9. WSLとwindows間のファイル連携
 https://qiita.com/quzq/items/1096c638c0d86795be13
+
+# 10. JDK(OpenJDK)のインストール
+```
+sudo apt install -y openjdk-11-jdk
+```
+
+# 11. cronサービス をWindows起動時に自動起動する
+https://loumo.jp/archives/24595
+
+バッチファイルを作って Windows の起動時に実行する
+```
+wsl /bin/bash -l -c "sudo service cron start"
+```
+作成したバッチファイルを shell:startup (C:\Users\USERNAME\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup) に保存する。
+
+これで自動的に起動すると思う。sudo 実行時にパスワードを求めない設定にするのを忘れずに。
+
