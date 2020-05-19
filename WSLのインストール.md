@@ -54,6 +54,13 @@ https://qiita.com/quzq/items/1096c638c0d86795be13
 sudo apt install -y openjdk-11-jdk
 ```
 
+JREをインストールする場合は以下になる
+```
+sudo apt install default-jre
+sudo apt install openjdk-11-jre-headless
+sudo apt install openjdk-8-jre-headless
+```
+
 # 11. cronサービス をWindows起動時に自動起動する
 https://loumo.jp/archives/24595
 
