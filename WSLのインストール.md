@@ -45,3 +45,6 @@ https://www.seeds-std.co.jp/blog/creators/2019-11-21-160000/
 
 # 8. Windows10&WSL(Ubuntu)で快適な開発環境を作る
 https://xn--fhqq99a3lb.jp/607
+
+# 9. WSLとwindows間のファイル連携
+https://qiita.com/quzq/items/1096c638c0d86795be13
