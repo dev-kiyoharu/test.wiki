@@ -1,3 +1,6 @@
+
+mysql_secure_installation はrootで行えば以下のようにはならない！！
+
 * SQLのセキュリティ設定
 mysql_secure_installation を実行すると
 ```
