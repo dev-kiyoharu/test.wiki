@@ -170,4 +170,97 @@ default_password_lifetime=0
 ### MySQLを再起動
 ```
 $ sudo service mysql restart
+ * Stopping MySQL Community Server 5.7.30
+..
+ * MySQL Community Server 5.7.30 is stopped
+ * Re-starting MySQL Community Server 5.7.30
+......
+ * MySQL Community Server 5.7.30 is started
+```
+
+### MySQLに接続・設定確認
+
+```
+$ mysql -u root -p
+Enter password:
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 2
+Server version: 5.7.30 MySQL Community Server (GPL)
+
+Copyright (c) 2000, 2020, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> status
+--------------
+mysql  Ver 14.14 Distrib 5.7.30, for Linux (x86_64) using  EditLine wrapper
+
+Connection id:          2
+Current database:
+Current user:           root@localhost
+SSL:                    Not in use
+Current pager:          stdout
+Using outfile:          ''
+Using delimiter:        ;
+Server version:         5.7.30 MySQL Community Server (GPL)
+Protocol version:       10
+Connection:             Localhost via UNIX socket
+Server characterset:    utf8
+Db     characterset:    utf8
+Client characterset:    utf8
+Conn.  characterset:    utf8
+UNIX socket:            /var/run/mysqld/mysqld.sock
+Uptime:                 1 min 56 sec
+
+Threads: 1  Questions: 5  Slow queries: 0  Opens: 107  Flush tables: 1  Open tables: 26  Queries per second avg: 0.043
+--------------
+
+mysql>
+mysql> select host,user from mysql.user;
++-----------+---------------+
+| host      | user          |
++-----------+---------------+
+| localhost | mysql.session |
+| localhost | mysql.sys     |
+| localhost | root          |
++-----------+---------------+
+3 rows in set (0.00 sec)
+
+```
+
+### 接続できるユーザの登録
+
+rootユーザの127.0.0.1からのアクセスを許可する必要があるのでその設定
+```
+mysql> grant all privileges on *.* to 'root'@'127.0.0.1' identified by 'root1234';
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+```
+
+ooshima を登録してみる
+
+```
+mysql>
+mysql> grant all privileges on *.* to 'ooshima' identified by 'yuki1228';
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+```
+
+ユーザの登録状況
+```
+mysql> select host,user from mysql.user;
++-----------+---------------+
+| host      | user          |
++-----------+---------------+
+| %         | ooshima       |
+| 127.0.0.1 | root          |
+| localhost | mysql.session |
+| localhost | mysql.sys     |
+| localhost | root          |
++-----------+---------------+
+5 rows in set (0.00 sec)
+
+mysql>
 ```
