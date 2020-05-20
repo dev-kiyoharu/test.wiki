@@ -1,4 +1,5 @@
-WSLのUbuntu18.04.1LTSにMySQL5.7を入れたときに正常に動作しなかったので、次のようにして対応した。  
+WSLのUbuntu18.04.1LTSにMySQL5.7を入れたときに正常に動作しなかったので、  
+MySQLインストール後に次のサイトを参考にして対処した。  
 　参考サイト　https://qiita.com/nyu___nS/items/1ee02999d2032d81b498
 
 
@@ -14,8 +15,11 @@ MySQL5.7の場合、初期rootパスが生成されるらしい
 インストール時に　mysqld --initialize　が実行されるようだが、うまく行ってないらしい・・・  
 ので、インストール終了後に以下を行う。
 
-### インストール時（最初のmysqld起動時かも）に作成された mysql のフォルダを削除
+### インストール時（最初のmysqld起動時かも）に作成された MySQL が使用するディレクトリを削除
 ```
+# MySQLの停止（既に停止しているかもしれませんが）
+$ sudo service mysql stop
+# MySQLが初期化されたときに作成したディレクトリ以下を削除
 $ sudo rm -rf /var/lib/mysql/
 ```
 
