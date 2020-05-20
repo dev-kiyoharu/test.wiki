@@ -1,3 +1,5 @@
+## MySQLのaptパッケージ情報を取得し、aptリポジトリを更新
+
 ### aptリポジトリ追加用ファイル mysql-apt-config_x.x.x-x_all.deb の取得
 次のサイトから　mysql-apt-config_x.x.x-x_all.deb　を取得  
 （ORACLEのアカウントが必要です）  
@@ -5,7 +7,7 @@ http://dev.mysql.com/downloads/repo/apt/
 
 2020/05/20現在、 mysql-apt-config_0.8.15-1_all.deb を取得できました。  
 
-aptリポジトリを更新  
+### aptリポジトリにMySQLのパッケージを反映
 ```
 $ sudo dpkg -i mysql-apt-config_0.8.15-1_all.deb
 (データベースを読み込んでいます ... 現在 32226 個のファイルとディレクトリがインストールされています。)
@@ -14,6 +16,8 @@ mysql-apt-config (0.8.15-1) で (0.8.15-1 に) 上書き展開しています ..
 mysql-apt-config (0.8.15-1) を設定しています ...
 Warning: apt-key should not be used in scripts (called from postinst maintainerscript of the package mysql-apt-config)
 OK
+```
+### aptリポジトリを更新
 $ sudo apt-get update
 ヒット:1 http://repo.mysql.com/apt/ubuntu bionic InRelease
 ヒット:2 http://archive.ubuntu.com/ubuntu bionic InRelease
@@ -23,9 +27,11 @@ $ sudo apt-get update
 252 kB を 6秒 で取得しました (39.0 kB/s)
 パッケージリストを読み込んでいます... 完了
 ```
-### MySQL5.7のインストール
-インストール中に MySQLの root のパスワードを聞いてくるので入力してください（後で使います）
 
+## MySQL5.7のインストール
+
+### aptによりMySQLをインストール
+インストール中に MySQLの root のパスワードを聞いてくるので入力してください（後で使います）
 ```
 $ sudo apt-get install mysql-server
 パッケージリストを読み込んでいます... 完了
@@ -91,20 +97,20 @@ $ mysql_secure_installation
 
 Securing the MySQL server deployment.
 
-Enter password for user root:
+Enter password for user root:　　　◆rootのパスワードを聞かれるので入力する
 
 VALIDATE PASSWORD PLUGIN can be used to test passwords
 and improve security. It checks the strength of password
 and allows the users to set only those passwords which are
 secure enough. Would you like to setup VALIDATE PASSWORD plugin?
-
-Press y|Y for Yes, any other key for No: N
+　　　　　　　　　　  　　　◆パスワードの強度をチェックしてくれるプラグインを入れるか聞いてくるので
+Press y|Y for Yes, any other key for No: n　　　◆n を入力してプラグインは入れないで置く
 Using existing password for root.
-Change the password for root ? ((Press y|Y for Yes, any other key for No) : roY
+Change the password for root ? ((Press y|Y for Yes, any other key for No) : Y　　　◆パスワードを変えるか？
 
-New password:
+New password:     ◆rootのパスワードを入力
 
-Re-enter new password:
+Re-enter new password:　　　◆確認のためもう一度パスワードを入力
 By default, a MySQL installation has an anonymous user,
 allowing anyone to log into MySQL without having to have
 a user account created for them. This is intended only for
@@ -112,7 +118,7 @@ testing, and to make the installation go a bit smoother.
 You should remove them before moving into a production
 environment.
 
-Remove anonymous users? (Press y|Y for Yes, any other key for No) : Y
+Remove anonymous users? (Press y|Y for Yes, any other key for No) : Y   ◆匿名ユーザの削除
 Success.
 
 
@@ -120,7 +126,7 @@ Normally, root should only be allowed to connect from
 'localhost'. This ensures that someone cannot guess at
 the root password from the network.
 
-Disallow root login remotely? (Press y|Y for Yes, any other key for No) : Y
+Disallow root login remotely? (Press y|Y for Yes, any other key for No) : Y　　　◆リモートからの root ユーザでのログイン禁止
 Success.
 
 By default, MySQL comes with a database named 'test' that
@@ -129,7 +135,7 @@ and should be removed before moving into a production
 environment.
 
 
-Remove test database and access to it? (Press y|Y for Yes, any other key for No) : Y
+Remove test database and access to it? (Press y|Y for Yes, any other key for No) : Y   ◆test データベースの削除
  - Dropping test database...
 Success.
 
@@ -139,8 +145,28 @@ Success.
 Reloading the privilege tables will ensure that all changes
 made so far will take effect immediately.
 
-Reload privilege tables now? (Press y|Y for Yes, any other key for No) : Y
+Reload privilege tables now? (Press y|Y for Yes, any other key for No) : Y   ◆すぐに権限テーブルをリロードして変更を有効にするか
 Success.
 
 All done!
+```
+
+### 文字コード（UTF-8）の設定とパスワードの有効期限を無くす
+/etc/mysql/my.cnf ファイルに以下を追加
+```
+[mysqld]
+character-set-server=utf8
+skip-character-set-client-handshake
+default_password_lifetime=0
+```
+
+### 外部からの接続を可能にする
+/etc/mysql/mysql.conf.d/mysqld.cnf ファイルの 以下の行(bind設定)をコメントアウト
+```
+#bind-address       = 127.0.0.1
+```
+
+### MySQLを再起動
+```
+$ sudo service mysql restart
 ```
