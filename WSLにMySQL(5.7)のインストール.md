@@ -18,6 +18,7 @@ Warning: apt-key should not be used in scripts (called from postinst maintainers
 OK
 ```
 ### aptリポジトリを更新
+```
 $ sudo apt-get update
 ヒット:1 http://repo.mysql.com/apt/ubuntu bionic InRelease
 ヒット:2 http://archive.ubuntu.com/ubuntu bionic InRelease
