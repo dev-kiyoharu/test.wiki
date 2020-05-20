@@ -7,13 +7,53 @@ MySQLインストール後に次のサイトを参考にして対処した。
 
 ```
 $ sudo apt install mysql-server
+　　・
+　　・
+　　・
+　　インストール中にエラーが出ていた！！
+　　・
 ```
 
-MySQL5.7の場合、初期rootパスが生成されるらしい  
+### mysqldの起動（既に起動していたかもしれないが）
+```
+$ sudo service mysql start
+ * Starting MySQL database server mysqld                                                                                No directory, logging in with HOME=/
+mkdir: ディレクトリ `//.cache' を作成できません: 許可がありません
+-su: 19: /etc/profile.d/wsl-integration.sh: cannot create //.cache/wslu/integration: Directory nonexistent
+                                                                                                                 [ OK ]
+```
+起動時にエラーが出るが、起動されている・・・？  
+ネットで調べたら、mysqlユーザのホームディレクトリがないので出ているらしい！  
+（なぜこうなったかは？　　インストール時にエラーが出ていたからか・・・）  
+  
+以下に解決方法があったので試す。  
+https://askubuntu.com/questions/737903/mysql-5-7-no-directory-logging-in-with-home
+
+```
+# mysqldの停止
+$ sudo service mysql stop
+$ 
+# mysqlユーザのホームディレクトリを /var/lib/mysql/ にする
+$ sudo usermod -d /var/lib/mysql/ mysql
+$ 
+# mysqldの起動
+$ sudo service mysql start
+```
+エラーが出なくなった！
+
+### mysqlコマンドでDBに接続できない
+次のコマンドでDBに接続しようとするが、接続できない！！
+```
+$ mysql -u root -p
+Enter password:　　　◆パスワードがわからないので何も入れずにEnter
+ERROR 1698 (28000): Access denied for user 'root'@'localhost'
+```
+
+MySQLインストール時に、初期rootパスが生成されるらしい  
 /var/log/mysqld.logに書いてあるらしいけど、存在しない。  
 
 インストール時に　mysqld --initialize　が実行されるようだが、うまく行ってないらしい・・・  
-ので、インストール終了後に以下を行う。
+ので以下を行う。
 
 ### インストール時（最初のmysqld起動時かも）に作成された MySQL が使用するディレクトリを削除
 ```
@@ -96,4 +136,24 @@ Reload privilege tables now? (Press y|Y for Yes, any other key for No) : Y   ◆
 Success.
 
 All done!
+```
+
+### mysqlコマンドでDBに接続
+次のコマンドでDBに接続できた！！
+```
+$ mysql -u root -p
+Enter password:　　　◆初期設定で設定したパスワード
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 17
+Server version: 5.7.30-0ubuntu0.18.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2020, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql>
 ```
