@@ -157,3 +157,59 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
 mysql>
 ```
+
+### DBに接続できるユーザの追加
+```
+mysql>  select host,user from mysql.user;
++-----------+------------------+
+| host      | user             |
++-----------+------------------+
+| localhost | debian-sys-maint |
+| localhost | mysql.session    |
+| localhost | mysql.sys        |
+| localhost | root             |
++-----------+------------------+
+4 rows in set (0.01 sec)
+
+mysql> # 接続できるユーザの追加（ローカルなrootの接続設定）
+mysql> grant all privileges on *.* to 'root'@'127.0.0.1' identified by 'ないしょ';
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+mysql> # 接続できるユーザの追加（ooshimaがどこからでも接続できる設定）
+mysql> grant all privileges on *.* to 'ooshima' identified by 'ないしょ';
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+mysql> select host,user from mysql.user;
++-----------+---------------+
+| host      | user          |
++-----------+---------------+
+| %         | ooshima       |
+| 127.0.0.1 | root          |
+| localhost | mysql.session |
+| localhost | mysql.sys     |
+| localhost | root          |
++-----------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> quit
+Bye
+```
+
+### 登録したユーザでDB接続してみる
+```
+$ mysql -u ooshima -p
+Enter password:
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 20
+Server version: 5.7.30-0ubuntu0.18.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2020, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql>
+```
