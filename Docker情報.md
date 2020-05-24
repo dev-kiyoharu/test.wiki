@@ -7,3 +7,14 @@ https://github.com/docker-library/official-images/tree/master/library
 ```
 $ docker.exe pull tomcat:9-jdk8-openjdk-slim
 ```
+
+## docker と docker-compose の初歩
+https://qiita.com/hiyuzawa/items/81490020568417d85e86
+
+
+## .devcontainer/docker-compose.extend.yml
+
+既存の docker-compose.yml の設定には手を加えず、リモート開発用に追加したい設定をこちらに記述します。
+
+## Dockerの公式Tomcatイメージを使う
+https://blog.mabushiisign.com/entry/2018/03/17/011829
