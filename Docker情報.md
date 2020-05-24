@@ -18,3 +18,6 @@ https://qiita.com/hiyuzawa/items/81490020568417d85e86
 
 ## Dockerの公式Tomcatイメージを使う
 https://blog.mabushiisign.com/entry/2018/03/17/011829
+
+## WSL の docker client から、Docker for Windows の docker daemon を使う手順
+https://laboradian.com/use-docker-on-wsl/
